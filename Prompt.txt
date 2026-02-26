@@ -1,0 +1,57 @@
+Java Spring Boot to be used for building the logic.
+Prepare the design and logic for building the slug
+Prepare the slugs for the the Wave_File using the wave_file_fields to determine the attributes of wave_file
+Slugs to be build only for the LPNs whose task_type starts with S or B
+Task_Type starting with S is called as Standard Slug where as starting with B is called as Batch slug
+Slugs are of 3 types Standard_MultiTote_Slug, Standard_OneOfOne_Slug, Batch_OneOfOne_Slug
+Number of Max totes per slug is configurable, by default it is 10.
+An LPN with more than 10 totes which is Slug eligible is considered as "Oversize_Slug"
+Each Slugs can have different status, they are "Created","In_Progress","Completed". Initial status is "Created".
+Below conditions to be considered while building the slug
+. One Task is mapped with one Tote, initially Tote-Id is 'NULL'
+. One Tote cannot be shared with multiple LPNs
+. Onbe LPN can have multiple totes.
+. Slug to Tote is One to Many mapping
+. Tote can LPN is Many to Many mapping
+. One batch slug is for each tote which has task_type starting with B
+. LPNs having one or more Items with one task is considered as "Standard_OneOfOne_Slug".
+. LPN having One Item with One Task and Task_type starts with B is considere as "Batch_OneOfOne_Slug", create a BatchID with length of 5 digits starting from '00001'.
+Save the Slug details in MySQL Database
+Save the Max-Totes per Slug in SLUG_CONFIGURATION table as configurable parameter.
+Prepared data to be stored in 3 RDS tables "SLUG" , "SLUG_TOTE", "TOTE_LPN"
+
+"SLUG"" Table Data Model:
+ID
+SLUG_NUMBER
+PICK_WAVE_NUMBER
+SLUG_TYPE
+SLUG_STATUS
+OVERSIZE_SLUG_FLAG
+BATCH_NUMBER
+TOTE_COUNT
+LPN_COUNT
+PACK_WAVE_NUMBER
+CREATED_AT
+UPDATED_AT
+UPDATED_BY
+
+
+"SLUG_TOTE" Table Data Model:
+ID
+SLUG_ID(FK to SLUG table)
+TOTE_NUMBER
+TASK_NUMBER
+TOTE_STATUS
+CREATED_AT
+UPDATED_AT
+UPDATED_BY
+
+"TOTE_LPN" Table Data Model:
+ID
+TOTE_ID (FK to SLUG_TOTE table)
+LPN_NUMBER
+TOTE_COUNT
+LPN_COUNT
+CREATED_AT
+UPDATED_AT
+UPDATED_BY
